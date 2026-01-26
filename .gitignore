@@ -104,6 +104,4 @@ ENV/
 results.txt
 summary.txt
 runExperiment.py
-# weights/apx-ql/apx-ql_9x9_*
-# weights/ql/ql_9x9_*
 weights/
