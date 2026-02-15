@@ -20,6 +20,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+class Ping(BaseModel):
+    ping: str
+
+class Pong(BaseModel):
+    pong: str
 
 class SimulationRequest(BaseModel):
     agent: str
@@ -35,6 +40,11 @@ class State(BaseModel):
 
 class SimulationResponse(BaseModel):
     states: list[State]
+
+
+@app.post("/ping", response_model=Pong)
+def ping(req: Ping):
+    return {"pong": "pong"}
 
 @app.post("/simulate", response_model=SimulationResponse)
 def run_simulation(req: SimulationRequest):
